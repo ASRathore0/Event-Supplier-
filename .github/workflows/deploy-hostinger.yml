@@ -53,7 +53,7 @@ jobs:
           FTP_HOST: ${{ steps.check_secrets.outputs.clean_server }}
           FTP_USER: ${{ secrets.FTP_USERNAME }}
           FTP_PASS: ${{ secrets.FTP_PASSWORD }}
-          FTP_TARGET_DIR: ${{ vars.HOSTINGER_FTP_DIR || '/' }}
+          FTP_TARGET_DIR: ${{ vars.HOSTINGER_FTP_DIR || '/public_html' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
@@ -67,6 +67,8 @@ jobs:
             set net:reconnect-interval-base 3;
             set net:timeout 25;
             set cmd:fail-exit no;
+            rm -f /index.html /.htaccess /favicon.svg /icons.svg;
+            rm -r /assets;
             rm -f ${FTP_TARGET_DIR%/}/default.php;
             set cmd:fail-exit yes;
             mirror -R --no-perms --verbose --parallel=2 ./dist/ $FTP_TARGET_DIR;
