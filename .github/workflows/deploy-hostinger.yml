@@ -66,8 +66,9 @@ jobs:
             set net:max-retries 5;
             set net:reconnect-interval-base 3;
             set net:timeout 25;
-            cd $FTP_TARGET_DIR;
-            rm -f default.php || true;
-            mirror -R --no-perms --verbose --parallel=2 ./dist/ .;
+            set cmd:fail-exit no;
+            rm -f ${FTP_TARGET_DIR%/}/default.php;
+            set cmd:fail-exit yes;
+            mirror -R --no-perms --verbose --parallel=2 ./dist/ $FTP_TARGET_DIR;
             quit
           "
