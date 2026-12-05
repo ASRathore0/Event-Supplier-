@@ -15,7 +15,7 @@ Every time you push code to GitHub `main`, GitHub builds the website and uploads
    - **FTP IP / Hostname** (example: `ftp.yourdomain.com` or `185.xxx.xxx.xxx`)
    - **FTP Username** (example: `u123456789` or `u123456789.yourdomain.com`)
    - **FTP Password** (reset/set a password if needed)
-   - Note the **Directory** shown on that FTP account (usually `public_html` — if the FTP account points directly to `public_html`, leave `HOSTINGER_FTP_DIR` unset; if it points to the root above `public_html`, add a GitHub Variable `HOSTINGER_FTP_DIR` = `./public_html/`).
+   - Note the **Folder to upload files** shown on that FTP page (`public_html` — the workflow already defaults to `./public_html/`, so no extra folder configuration is needed).
 
 ### Step 2: Add those 3 Secrets to GitHub
 1. Open your GitHub repository: `https://github.com/ASRathore0/Event-Supplier-`
