@@ -46,14 +46,26 @@ jobs:
             echo "FTP secrets not set yet — skipping upload. See HOSTINGER_DEPLOY.md."
           fi
 
-      - name: Upload dist/ to Hostinger via FTP
+      - name: Upload dist/ to Hostinger via LFTP
         if: steps.check_secrets.outputs.configured == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ steps.check_secrets.outputs.clean_server }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          local-dir: ./dist/
-          server-dir: ${{ vars.HOSTINGER_FTP_DIR || './' }}
-          dangerous-clean-slate: false
+        shell: bash
+        env:
+          FTP_HOST: ${{ steps.check_secrets.outputs.clean_server }}
+          FTP_USER: ${{ secrets.FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.FTP_PASSWORD }}
+          FTP_TARGET_DIR: ${{ vars.HOSTINGER_FTP_DIR || '.' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          lftp -u "$FTP_USER,$FTP_PASS" "ftp://$FTP_HOST" -e "
+            set ftp:ssl-allow true;
+            set ftp:ssl-force false;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode true;
+            set ftp:prefer-epsv false;
+            set net:max-retries 5;
+            set net:reconnect-interval-base 3;
+            set net:timeout 25;
+            mirror -R --no-perms --verbose --parallel=2 ./dist/ \"$FTP_TARGET_DIR\";
+            quit
+          "
