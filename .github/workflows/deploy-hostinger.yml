@@ -53,7 +53,7 @@ jobs:
           FTP_HOST: ${{ steps.check_secrets.outputs.clean_server }}
           FTP_USER: ${{ secrets.FTP_USERNAME }}
           FTP_PASS: ${{ secrets.FTP_PASSWORD }}
-          FTP_TARGET_DIR: ${{ vars.HOSTINGER_FTP_DIR || '.' }}
+          FTP_TARGET_DIR: ${{ vars.HOSTINGER_FTP_DIR || '/' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
@@ -66,6 +66,8 @@ jobs:
             set net:max-retries 5;
             set net:reconnect-interval-base 3;
             set net:timeout 25;
-            mirror -R --no-perms --verbose --parallel=2 ./dist/ \"$FTP_TARGET_DIR\";
+            cd $FTP_TARGET_DIR;
+            rm -f default.php || true;
+            mirror -R --no-perms --verbose --parallel=2 ./dist/ .;
             quit
           "
