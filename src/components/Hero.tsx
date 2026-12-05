@@ -185,10 +185,10 @@ export function Hero() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="inline-flex items-center gap-3 border border-[#D4B475]/40 bg-[#0B0B0D]/70 px-3.5 py-1.5 mb-6"
+            className="inline-flex max-w-full items-center gap-2 sm:gap-3 border border-[#D4B475]/40 bg-[#0B0B0D]/70 px-2.5 py-1 sm:px-3.5 sm:py-1.5 mb-5 sm:mb-6"
           >
             <span className="h-1.5 w-1.5 shrink-0 bg-[#D4B475]" />
-            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.24em] text-[#D4B475]">
+            <span className="font-sans sm:font-mono font-medium sm:font-normal text-[9px] min-[390px]:text-[9.5px] sm:text-xs uppercase tracking-[0.06em] min-[390px]:tracking-[0.08em] sm:tracking-[0.22em] whitespace-nowrap text-[#D4B475]">
               EVENT PRODUCTS &amp; PROFESSIONAL EQUIPMENT
             </span>
           </motion.div>
