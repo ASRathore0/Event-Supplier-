@@ -55,5 +55,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           local-dir: ./dist/
-          server-dir: ${{ vars.HOSTINGER_FTP_DIR || './public_html/' }}
+          server-dir: ${{ vars.HOSTINGER_FTP_DIR || './' }}
           dangerous-clean-slate: false
